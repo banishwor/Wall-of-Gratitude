@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wall of Gratitude | Community Contributions</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#fdf8f6',
+                            100: '#f2e8e5',
+                            500: '#d97757', // Warm terracotta/coral
+                            600: '#c25e3e',
+                            900: '#4a2c24', // Deep earthy brown
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.6s ease-out forwards',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom styles for subtle background patterns and scrollbar */
+        body {
+            background-color: #fcfcfc;
+            /* Subtle dot pattern */
+            background-image: radial-gradient(#e5e7eb 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+
+        /* Staggered animation delays for cards */
+        .delay-100 { animation-delay: 100ms; }
+        .delay-200 { animation-delay: 200ms; }
+        .delay-300 { animation-delay: 300ms; }
+        .delay-400 { animation-delay: 400ms; }
+        .delay-500 { animation-delay: 500ms; }
+        
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <header class="relative pt-20 pb-16 lg:pt-28 lg:pb-24 overflow-hidden">
+        <!-- Background Decorative Elements -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-brand-500/10 rounded-full blur-3xl -z-10 animate-float"></div>
+        <div class="absolute top-20 right-0 w-[400px] h-[400px] bg-amber-500/10 rounded-full blur-3xl -z-10 animate-float" style="animation-delay: -3s;"></div>
+
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-50 text-brand-600 border border-brand-100 font-medium text-sm mb-6 animate-fade-in-up">
+                <i class="fa-solid fa-seedling"></i> Community Driven
+            </div>
+            
+            <h1 class="text-4xl md:text-5xl lg:text-6xl font-serif text-slate-900 mb-6 animate-fade-in-up delay-100">
+                Wall of <span class="text-brand-600 italic">Gratitude</span>
+            </h1>
+            
+            <p class="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed animate-fade-in-up delay-200 mb-8">
+                My projects thrive on the collective knowledge of our community. I extend my deepest thanks to everyone who has contributed to the <strong class="text-slate-800">Yek Salai - Meitei Clan</strong> app and shared insightful articles for <strong class="text-slate-800">Bani — Voices of Meitei Heritage</strong>.
+            </p>
+
+            <!-- Stats Counters -->
+            <div id="stats-container" class="flex flex-wrap justify-center gap-4 sm:gap-6 animate-fade-in-up delay-300">
+                <!-- Stats will be injected here by JavaScript -->
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24 w-full">
+        <!-- Filters & Search Controls -->
+        <div class="flex flex-col xl:flex-row justify-between items-center gap-6 mb-12 animate-fade-in-up delay-300">
+            <!-- Filters -->
+            <div id="filters" class="flex flex-wrap justify-center xl:justify-start gap-3">
+                <button onclick="filterContributions('All')" class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition shadow-sm bg-slate-800 text-white border border-transparent" data-filter="All" data-active-classes="bg-slate-800 text-white border border-transparent" data-inactive-classes="bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">All</button>
+                <button onclick="filterContributions('Yek Salai - Meitei Clan')" class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition shadow-sm bg-white text-slate-600 border border-slate-200 hover:bg-brand-50 hover:text-brand-600 hover:border-brand-300" data-filter="Yek Salai - Meitei Clan" data-active-classes="bg-brand-50 text-brand-600 border border-brand-200" data-inactive-classes="bg-white text-slate-600 border border-slate-200 hover:bg-brand-50 hover:text-brand-600 hover:border-brand-300">Yek Salai</button>
+                <button onclick="filterContributions('Bani — Voices of Meitei Heritage')" class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition shadow-sm bg-white text-slate-600 border border-slate-200 hover:bg-sky-50 hover:text-sky-600 hover:border-sky-300" data-filter="Bani — Voices of Meitei Heritage" data-active-classes="bg-sky-50 text-sky-600 border border-sky-200" data-inactive-classes="bg-white text-slate-600 border border-slate-200 hover:bg-sky-50 hover:text-sky-600 hover:border-sky-300">Bani Blog</button>
+                <button onclick="filterContributions('Supporters')" class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition shadow-sm bg-white text-slate-600 border border-slate-200 hover:bg-emerald-50 hover:text-emerald-600 hover:border-emerald-300" data-filter="Supporters" data-active-classes="bg-emerald-50 text-emerald-600 border border-emerald-200" data-inactive-classes="bg-white text-slate-600 border border-slate-200 hover:bg-emerald-50 hover:text-emerald-600 hover:border-emerald-300">Supporters</button>
+                <button onclick="filterContributions('Other')" class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition shadow-sm bg-white text-slate-600 border border-slate-200 hover:bg-amber-50 hover:text-amber-600 hover:border-amber-300" data-filter="Other" data-active-classes="bg-amber-50 text-amber-600 border border-amber-200" data-inactive-classes="bg-white text-slate-600 border border-slate-200 hover:bg-amber-50 hover:text-amber-600 hover:border-amber-300">Other</button>
+            </div>
+
+            <!-- Search Bar -->
+            <div class="relative min-w-[260px] w-full xl:w-auto">
+                <input type="text" id="search-input" onkeyup="handleSearch(event)" placeholder="Search names, clans, topics..." class="w-full bg-white border border-slate-200 text-slate-700 py-2.5 pl-11 pr-4 rounded-full shadow-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 text-sm font-medium transition-all">
+                <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
+                    <i class="fa-solid fa-search text-sm"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grid Container for Contributor Cards -->
+        <div id="contributors-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+            <!-- Cards will be injected here by JavaScript -->
+        </div>
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-12 mt-auto relative z-10">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center">
+            <div class="w-12 h-12 bg-brand-50 text-brand-600 rounded-full flex items-center justify-center text-xl mb-6 shadow-sm">
+                <i class="fa-solid fa-hands-holding-circle"></i>
+            </div>
+            <h3 class="text-2xl font-semibold text-slate-900 mb-3">Want to contribute?</h3>
+            <p class="text-slate-500 text-center max-w-2xl mb-8">
+                Notice missing information in the app? Have an insightful article about Meitei culture or Manipur history to share? I welcome your submissions!
+            </p>
+            
+            <div class="flex flex-col md:flex-row flex-wrap gap-4 mb-10 w-full justify-center max-w-5xl">
+                <!-- App Contribution Button -->
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSfEMySsq-4EakXottTtA6dNEY9fabx8_V0ojYY-uBG-jni7og/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[200px] flex items-center justify-center gap-3 bg-brand-600 hover:bg-brand-700 text-white px-6 py-4 rounded-xl font-medium transition-all shadow-sm hover:shadow-md hover:-translate-y-1">
+                    <i class="fa-solid fa-mobile-screen text-xl"></i>
+                    <span class="text-center">Yek Salai App<br><span class="text-xs font-normal opacity-80">Submit Corrections</span></span>
+                </a>
+                
+                <!-- Blog Article Button -->
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSczdcoq4MAGOrZV1nZsE875s4GVJyRBE9T8HyTXwjB8EqHRUw/viewform?usp=header" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[200px] flex items-center justify-center gap-3 bg-sky-600 hover:bg-sky-700 text-white px-6 py-4 rounded-xl font-medium transition-all shadow-sm hover:shadow-md hover:-translate-y-1">
+                    <i class="fa-solid fa-pen-nib text-xl"></i>
+                    <span class="text-center">Bani Blog<br><span class="text-xs font-normal opacity-80">Submit an Article</span></span>
+                </a>
+
+                <!-- Donation Button -->
+                <a href="#" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[200px] flex items-center justify-center gap-3 bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-4 rounded-xl font-medium transition-all shadow-sm hover:shadow-md hover:-translate-y-1">
+                    <i class="fa-solid fa-hand-holding-heart text-xl"></i>
+                    <span class="text-center">Support the Project<br><span class="text-xs font-normal opacity-80">Make a Donation</span></span>
+                </a>
+
+                <!-- Other Contribution Button -->
+                <a href="#" class="flex-1 min-w-[200px] flex items-center justify-center gap-3 bg-slate-100 hover:bg-slate-200 text-slate-700 px-6 py-4 rounded-xl font-medium transition-all border border-slate-200 shadow-sm hover:shadow-md hover:-translate-y-1">
+                    <i class="fa-solid fa-lightbulb text-xl text-amber-500"></i>
+                    <span class="text-center">Other Contributions<br><span class="text-xs font-normal opacity-80">Feedback & Ideas</span></span>
+                </a>
+            </div>
+
+            <div class="w-full max-w-3xl border-t border-slate-200 pt-8 flex flex-col items-center text-center">
+                <p class="text-slate-600 font-medium mb-2">
+                    A passionate developer dedicated to creating meaningful apps and sharing the rich heritage of the Meitei community.
+                </p>
+                <p class="text-sm text-slate-400 mb-4">
+                    &copy; <span id="year"></span> Banishwor Athokpam. All rights reserved.
+                </p>
+                
+                <!-- Social Links -->
+                <div class="flex gap-4">
+                    <a href="#" aria-label="GitHub" class="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-500 hover:bg-slate-800 hover:text-white transition-all shadow-sm">
+                        <i class="fa-brands fa-github text-lg"></i>
+                    </a>
+                    <a href="#" aria-label="Twitter/X" class="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-500 hover:bg-slate-800 hover:text-white transition-all shadow-sm">
+                        <i class="fa-brands fa-x-twitter text-lg"></i>
+                    </a>
+                    <a href="#" aria-label="LinkedIn" class="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-500 hover:bg-blue-600 hover:text-white transition-all shadow-sm">
+                        <i class="fa-brands fa-linkedin-in text-lg"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Contributor Data Array (Now includes dates for sorting)
+        const contributors = [
+            // App Contributors
+            { 
+                name: "Bishwal Athokpam", 
+                project: "Yek Salai - Meitei Clan",
+                type: "Missing Surname", 
+                surname: "Hemam", 
+                salai: "MANGANG",
+                typeCategory: "addition",
+                date: "2025-05-10"
+            },
+            { 
+                name: "Gorment", 
+                project: "Yek Salai - Meitei Clan",
+                type: "Missing Surname", 
+                surname: "WANGJAM", 
+                salai: "LUWANG",
+                typeCategory: "addition",
+                date: "2025-06-12"
+            },
+            { 
+                name: "Amit Laikangbam", 
+                project: "Yek Salai - Meitei Clan",
+                type: "Missing Surname", 
+                surname: "Laikangbam", 
+                salai: "LUWANG",
+                typeCategory: "addition",
+                date: "2025-07-22"
+            },
+            { 
+                name: "Jeny", 
+                project: "Yek Salai - Meitei Clan",
+                type: "Historical Context", 
+                surname: "Kangabam", 
+                salai: "MANGANG",
+                typeCategory: "history",
+                date: "2025-08-05"
+            },
+            { 
+                name: "Babita", 
+                project: "Yek Salai - Meitei Clan",
+                type: "Clan Assignment", 
+                surname: "Thounaojam", 
+                salai: "MANGANG",
+                typeCategory: "assignment",
+                date: "2025-09-18"
+            },
+            { 
+                name: "Dinesh Leishangthem", 
+                project: "Yek Salai - Meitei Clan",
+                type: "Spelling Correction", 
+                surname: "Leishangthem", 
+                salai: "CHENGLEI (SARANG LEISANGTHEM)",
+                typeCategory: "correction",
+                date: "2025-10-30"
+            },
+            { 
+                name: "Dinesh Leishangthem", 
+                project: "Yek Salai - Meitei Clan",
+                type: "Spelling Correction", 
+                surname: "Loushambam", 
+                salai: "MANGANG",
+                typeCategory: "correction",
+                date: "2026-05-23" // <-- Dinesh's newly added correction!
+            },
+            // Blog Contributors
+            {
+                name: "Example",
+                project: "Bani — Voices of Meitei Heritage",
+                type: "Article Submission",
+                title: "Evolution of Meitei Script",
+                topic: "Linguistics",
+                typeCategory: "article",
+                date: "2026-01-15"
+            },
+            // Donators / Supporters
+            {
+                name: "Anonymous",
+                project: "Supporters",
+                type: "Server Fund",
+                amount: "₹1000",
+                typeCategory: "donation",
+                date: "2026-04-10"
+            },
+            {
+                name: "Well-Wisher",
+                project: "Supporters",
+                type: "Anonymous Donation",
+                amount: "Undisclosed Amount",
+                typeCategory: "donation",
+                date: "2026-05-01"
+            },
+            // Other Contribution
+            {
+                name: "Example",
+                project: "Other",
+                type: "UX Feedback",
+                description: "Suggested UI improvements and better accessibility across all platforms.",
+                typeCategory: "idea",
+                date: "2026-05-15"
+            }
+        ];
+
+        // Global State for Filter and Sort
+        let currentFilter = 'All';
+        let searchQuery = '';
+
+        // Calculate "Top Contributor" Frequencies
+        const contributionCounts = {};
+        contributors.forEach(c => {
+            // Exclude anonymous names from getting hall of fame crowns
+            if(c.name !== "Anonymous" && c.name !== "Well-Wisher") {
+                contributionCounts[c.name] = (contributionCounts[c.name] || 0) + 1;
+            }
+        });
+
+        // Function to render the top statistics dashboard
+        function renderStats() {
+            const total = contributors.length;
+            const appFixes = contributors.filter(c => c.project === "Yek Salai - Meitei Clan").length;
+            const articles = contributors.filter(c => c.project === "Bani — Voices of Meitei Heritage").length;
+
+            const statsHTML = `
+                <div class="bg-white/90 backdrop-blur px-5 py-3 rounded-2xl border border-slate-200/60 shadow-sm flex items-center gap-4 transition hover:-translate-y-1 hover:shadow-md">
+                    <div class="w-10 h-10 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center"><i class="fa-solid fa-users"></i></div>
+                    <div class="text-left">
+                        <p class="text-2xl font-bold text-slate-800 leading-none">${total}</p>
+                        <p class="text-[10px] uppercase tracking-wider text-slate-500 font-bold mt-1">Total Contributions</p>
+                    </div>
+                </div>
+                <div class="bg-brand-50/90 backdrop-blur px-5 py-3 rounded-2xl border border-brand-100/60 shadow-sm flex items-center gap-4 transition hover:-translate-y-1 hover:shadow-md">
+                    <div class="w-10 h-10 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center"><i class="fa-solid fa-mobile-screen"></i></div>
+                    <div class="text-left">
+                        <p class="text-2xl font-bold text-brand-600 leading-none">${appFixes}</p>
+                        <p class="text-[10px] uppercase tracking-wider text-brand-600/70 font-bold mt-1">App Corrections</p>
+                    </div>
+                </div>
+                <div class="bg-sky-50/90 backdrop-blur px-5 py-3 rounded-2xl border border-sky-100/60 shadow-sm flex items-center gap-4 transition hover:-translate-y-1 hover:shadow-md">
+                    <div class="w-10 h-10 rounded-full bg-sky-100 text-sky-600 flex items-center justify-center"><i class="fa-solid fa-pen-nib"></i></div>
+                    <div class="text-left">
+                        <p class="text-2xl font-bold text-sky-600 leading-none">${articles}</p>
+                        <p class="text-[10px] uppercase tracking-wider text-sky-600/70 font-bold mt-1">Articles Published</p>
+                    </div>
+                </div>
+            `;
+            document.getElementById('stats-container').innerHTML = statsHTML;
+        }
+
+        // Helper function to format the Date string
+        function formatDate(dateStr) {
+            const options = { year: 'numeric', month: 'short', day: 'numeric' };
+            return new Date(dateStr).toLocaleDateString('en-US', options);
+        }
+
+        // Helper function to get badge styling based on contribution category
+        function getBadgeStyles(category) {
+            const styles = {
+                addition: { icon: "fa-solid fa-plus", bg: "bg-emerald-100", text: "text-emerald-700", border: "border-emerald-200" },
+                history: { icon: "fa-solid fa-clock-rotate-left", bg: "bg-purple-100", text: "text-purple-700", border: "border-purple-200" },
+                assignment: { icon: "fa-solid fa-diagram-project", bg: "bg-blue-100", text: "text-blue-700", border: "border-blue-200" },
+                correction: { icon: "fa-solid fa-pen-nib", bg: "bg-amber-100", text: "text-amber-700", border: "border-amber-200" },
+                article: { icon: "fa-solid fa-newspaper", bg: "bg-rose-100", text: "text-rose-700", border: "border-rose-200" },
+                donation: { icon: "fa-solid fa-hand-holding-heart", bg: "bg-emerald-100", text: "text-emerald-700", border: "border-emerald-200" },
+                idea: { icon: "fa-solid fa-lightbulb", bg: "bg-amber-100", text: "text-amber-700", border: "border-amber-200" }
+            };
+            return styles[category] || styles.addition;
+        }
+
+        // Helper function to render a badge based on the project
+        function getProjectBadge(project) {
+            if(project === "Yek Salai - Meitei Clan") {
+                return `<span class="text-[10px] uppercase font-bold tracking-wider text-brand-600 bg-brand-50 px-2 py-0.5 rounded border border-brand-100 ml-2 shadow-sm"><i class="fa-solid fa-mobile-screen mr-1"></i>App</span>`;
+            } else if(project === "Bani — Voices of Meitei Heritage") {
+                return `<span class="text-[10px] uppercase font-bold tracking-wider text-sky-600 bg-sky-50 px-2 py-0.5 rounded border border-sky-100 ml-2 shadow-sm"><i class="fa-solid fa-blog mr-1"></i>Blog</span>`;
+            } else if(project === "Supporters") {
+                return `<span class="text-[10px] uppercase font-bold tracking-wider text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-100 ml-2 shadow-sm"><i class="fa-solid fa-heart mr-1"></i>Donor</span>`;
+            } else if(project === "Other") {
+                return `<span class="text-[10px] uppercase font-bold tracking-wider text-amber-600 bg-amber-50 px-2 py-0.5 rounded border border-amber-100 ml-2 shadow-sm"><i class="fa-solid fa-lightbulb mr-1"></i>Other</span>`;
+            }
+            return '';
+        }
+
+        // Function to format capitalization
+        function formatName(text) {
+            if (!text) return "";
+            return text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
+        }
+
+        const grid = document.getElementById('contributors-grid');
+        
+        // Main function to build cards based on current State
+        function renderCards() {
+            grid.innerHTML = ''; 
+            
+            // 1. Filter by Project Category
+            let filtered = currentFilter === 'All' 
+                ? [...contributors] 
+                : contributors.filter(c => c.project === currentFilter);
+
+            // 2. Filter by Search Query
+            if (searchQuery) {
+                const query = searchQuery.toLowerCase();
+                filtered = filtered.filter(c => {
+                    return (
+                        (c.name && c.name.toLowerCase().includes(query)) ||
+                        (c.surname && c.surname.toLowerCase().includes(query)) ||
+                        (c.salai && c.salai.toLowerCase().includes(query)) ||
+                        (c.title && c.title.toLowerCase().includes(query)) ||
+                        (c.topic && c.topic.toLowerCase().includes(query)) ||
+                        (c.type && c.type.toLowerCase().includes(query)) ||
+                        (c.description && c.description.toLowerCase().includes(query))
+                    );
+                });
+            }
+
+            // 3. Automatically sort by newest date
+            filtered.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-500 font-medium">No contributions found for this category yet.</div>`;
+                return;
+            }
+
+            // 3. Render the UI
+            filtered.forEach((contributor, index) => {
+                const styles = getBadgeStyles(contributor.typeCategory);
+                const delayClass = `delay-${((index % 5) + 1) * 100}`;
+                const formattedDate = formatDate(contributor.date);
+                
+                // Top Contributor "Hall of Fame" Logic
+                const isTopContributor = contributionCounts[contributor.name] >= 2;
+                const crownHTML = isTopContributor 
+                    ? `<i class="fa-solid fa-crown text-amber-400 text-[15px] ml-2 drop-shadow-sm" title="Top Contributor (${contributionCounts[contributor.name]} contributions)"></i>` 
+                    : '';
+                
+                let detailsHTML = '';
+                
+                if (contributor.project === "Yek Salai - Meitei Clan") {
+                    const formattedSurname = formatName(contributor.surname);
+                    detailsHTML = `
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1">Surname / Info</p>
+                                <p class="text-sm font-medium text-slate-700 truncate" title="${formattedSurname}">${formattedSurname}</p>
+                            </div>
+                            <div>
+                                <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1">Yek Salai</p>
+                                <p class="text-sm font-bold text-slate-800 truncate" title="${contributor.salai}">${contributor.salai}</p>
+                            </div>
+                        </div>
+                    `;
+                } else if (contributor.project === "Bani — Voices of Meitei Heritage") {
+                    detailsHTML = `
+                        <div class="grid grid-cols-2 gap-2">
+                            <div class="col-span-2 sm:col-span-1">
+                                <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1">Article</p>
+                                <p class="text-sm font-medium text-slate-700 truncate" title="${contributor.title}">${contributor.title}</p>
+                            </div>
+                            <div class="col-span-2 sm:col-span-1">
+                                <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1">Topic</p>
+                                <p class="text-sm font-bold text-slate-800 truncate" title="${contributor.topic}">${contributor.topic}</p>
+                            </div>
+                        </div>
+                    `;
+                } else if (contributor.project === "Supporters") {
+                    detailsHTML = `
+                        <div class="w-full">
+                            <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1">Amount</p>
+                            <p class="text-lg font-bold text-emerald-600 line-clamp-1" title="${contributor.amount}">${contributor.amount}</p>
+                        </div>
+                    `;
+                } else {
+                    detailsHTML = `
+                        <div class="w-full">
+                            <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1">Contribution Details</p>
+                            <p class="text-sm font-medium text-slate-700 line-clamp-2" title="${contributor.description}">${contributor.description}</p>
+                        </div>
+                    `;
+                }
+
+                const cardHTML = `
+                    <div class="glass-card rounded-2xl p-6 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl opacity-0 animate-fade-in-up ${delayClass} group relative overflow-hidden flex flex-col h-full">
+                        
+                        <div class="absolute inset-0 bg-gradient-to-br from-transparent to-brand-50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 z-0"></div>
+                        
+                        <div class="relative z-10 flex flex-col h-full">
+                            
+                            <!-- Top Row: Badge & Date -->
+                            <div class="flex items-start justify-between mb-4">
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold ${styles.bg} ${styles.text} border ${styles.border}">
+                                    <i class="${styles.icon} text-[10px]"></i>
+                                    ${contributor.type}
+                                </span>
+                                <span class="text-[11px] text-slate-400 font-semibold mt-1">
+                                    ${formattedDate}
+                                </span>
+                            </div>
+                            
+                            <!-- Middle: Contributor Name & Project Badge -->
+                            <div class="mb-5 flex-grow">
+                                <h3 class="text-xl font-bold text-slate-800 mb-1 group-hover:text-brand-600 transition-colors duration-300 flex items-center flex-wrap gap-y-1">
+                                    ${contributor.name} ${crownHTML}
+                                    ${getProjectBadge(contributor.project)}
+                                </h3>
+                                <p class="text-sm text-slate-500 font-medium">Community Contributor</p>
+                            </div>
+                            
+                            <!-- Bottom: Contribution Details -->
+                            <div class="bg-slate-50 rounded-xl p-4 border border-slate-100 mt-auto">
+                                ${detailsHTML}
+                            </div>
+                            
+                        </div>
+                    </div>
+                `;
+                
+                grid.insertAdjacentHTML('beforeend', cardHTML);
+            });
+        }
+
+        // Triggered by typing in the search bar
+        function handleSearch(event) {
+            searchQuery = event.target.value;
+            renderCards();
+        }
+
+        // Triggered by clicking Filter Buttons
+        function filterContributions(filterValue) {
+            currentFilter = filterValue;
+            
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => {
+                const activeClasses = btn.getAttribute('data-active-classes').split(' ');
+                const inactiveClasses = btn.getAttribute('data-inactive-classes').split(' ');
+                
+                if (btn.getAttribute('data-filter') === filterValue) {
+                    btn.classList.remove(...inactiveClasses);
+                    btn.classList.add(...activeClasses);
+                } else {
+                    btn.classList.remove(...activeClasses);
+                    btn.classList.add(...inactiveClasses);
+                }
+            });
+
+            renderCards();
+        }
+
+        // Initial Load Triggers
+        renderStats();
+        renderCards();
+    </script>
+</body>
+</html>
